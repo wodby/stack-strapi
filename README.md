@@ -9,7 +9,9 @@ composition for Strapi.
 
 ## Stack contract
 
+- [Strapi stack on Wodby](https://wodby.com/stacks/strapi)
 - [Browse Wodby application stacks](https://wodby.com/stacks)
+- [Strapi stack guide](https://wodby.com/docs/2.0/stacks/catalog/strapi/)
 - [Wodby stack documentation](https://wodby.com/docs/2.0/stacks/)
 - [Stack manifest reference](https://wodby.com/docs/2.0/stacks/template/)
 
@@ -26,15 +28,17 @@ start with Wodby CI build configuration:
 - [PostgreSQL service](https://github.com/wodby/service-postgres)
 - [Mailpit service](https://github.com/wodby/service-mailpit)
 - [OpenSMTPD service](https://github.com/wodby/service-opensmtpd)
+- [OpenTelemetry Collector service](https://github.com/wodby/service-opentelemetry-collector)
 
 ## What's included
 
 | Component / service | Default configuration |
 | --- | --- |
-| Node.js<br>`strapi` | required; enabled by default; volumes: `uploads` 10 GB; links: `db` → `postgres`, `sendmail` → `mailpit` |
+| Node.js<br>`strapi` | required; enabled by default; volumes: `uploads` 10 GB; links: `db` → `postgres`, `sendmail` → `mailpit`, `otel` → `otel-collector` |
 | PostgreSQL<br>`postgres` | required; enabled by default; volumes: `data` 10 GB |
 | Mailpit<br>`mailpit` | optional; disabled by default |
 | OpenSMTPD<br>`opensmtpd` | optional; disabled by default |
+| OpenTelemetry Collector<br>`otel-collector` | optional; disabled by default |
 
 Enabled optional services are selected by default but can be excluded when an
 app is created. Disabled optional services are available but not selected by
